@@ -1,9 +1,17 @@
+import Hero from "@/components/Hero";
+import Navbar from "@/components/Navbar";
+import Features from "@/components/Features";
+import Stats from "@/components/Stats";
+import AuditForm from "@/components/AuditForm";
+
 export default function Home() {
   return (
-    <main className="min-h-screen bg-black text-white flex items-center justify-center">
-      <h1 className="text-5xl font-bold">
-        AI Spend Audit
-      </h1>
+    <main className="bg-black">
+      <Navbar />
+      <Hero />
+      <Features />
+      <Stats />
+      <AuditForm />
     </main>
   );
 }
