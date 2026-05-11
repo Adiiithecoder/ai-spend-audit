@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect ,useState } from "react";
+import { useEffect, useState, ComponentType } from "react";
 import { runAudit } from "@/lib/auditEngine";
 import ResultCard from "./ResultCard";
 import Analytics from "./Analytics";
@@ -8,6 +8,7 @@ import ExportButton from "./ExportButton";
 import {motion} from "framer-motion";
 import AIInsights from "./AIInsights"; 
 import AIChat from "./AIChats";
+const AnalyticsWithData = Analytics as ComponentType<{ data: any[] }>;
 export default function AuditForm() {
   const [toolName, setToolName] = useState("");
   const [monthlyCost, setMonthlyCost] = useState("");
@@ -259,7 +260,7 @@ export default function AuditForm() {
 
       </div>
 {auditHistory.length > 0 && (
-        <Analytics data={auditHistory} />
+        <AnalyticsWithData data={auditHistory} />
       )}
     </section>
   );
